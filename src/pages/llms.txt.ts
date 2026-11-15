@@ -48,7 +48,6 @@ ${posts.map((p) => `- [${p.data.title}](${u(`/blog/${p.id}/`)}): ${p.data.descri
 
 ## Optional
 
-- [RSS feed](${u('/rss.xml')})
 - [Sitemap](${u('/sitemap-index.xml')})
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

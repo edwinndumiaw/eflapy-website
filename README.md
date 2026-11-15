@@ -28,7 +28,7 @@ npm run preview  # serve the built dist/ folder
    The post starts here. Use normal Markdown: ## for headings, **bold**, [links](/book/).
    ```
 
-3. Build. The post appears on `/blog/`, in the latest posts on the home page, in `/rss.xml`, in `/llms.txt` and in the sitemap.
+3. Build. The post appears on `/blog/`, in the latest posts on the home page and in `/llms.txt` and in the sitemap.
 
 Optional fields:
 
@@ -60,7 +60,7 @@ Fonts are Comfortaa (headings) and Inter (body), imported in `src/layouts/Base.a
 | Case study cards | `src/data/cases.ts` |
 | Header, footer, call to action | `src/components/` |
 | SEO tags and JSON-LD | `src/layouts/Base.astro`, `src/data/schema.ts` |
-| robots.txt, llms.txt, RSS | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts`, `src/pages/rss.xml.ts` |
+| robots.txt, llms.txt | `src/pages/robots.txt.ts`, `src/pages/llms.txt.ts` |
 | Logos, favicon, social share image | `public/` |
 
 ## Deploy on Cloudflare Pages
