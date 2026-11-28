@@ -10,11 +10,36 @@ const crumbs = [
 ];
 const labelFor = (id: string) => PROOF_CATEGORIES.find((c) => c.id === id)?.label ?? id;
 const count = (id: string) => PROOF.filter((p) => p.category === id).length;
+const SITE_URL = 'https://www.eflapydigital.com';
+const schema = [{
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}/proof-of-work/#page`,
+  name: 'Proof of work: Meta Ads, Google Ads and SEO results',
+  url: `${SITE_URL}/proof-of-work/`,
+  publisher: { '@id': `${SITE_URL}/#organization` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: PROOF.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'DigitalDocument',
+        name: `${p.client}: ${labelFor(p.category)} case study`,
+        description: `${p.headline.value} ${p.headline.label.toLowerCase()}. ${p.summary}`,
+        url: `${SITE_URL}/work/${p.slug}.pdf`,
+        encodingFormat: 'application/pdf',
+        image: `${SITE_URL}/work/covers/${p.slug}.webp`,
+        author: { '@id': `${SITE_URL}/#organization` },
+      },
+    })),
+  },
+}];
 ---
 <Base
   title="Proof of work: Meta Ads, Google Ads and SEO results"
   description="Case studies with the real numbers behind them: Meta Ads, Google Ads and SEO results for ecommerce and service businesses in Australia, India and beyond. Open each PDF to see the dashboards."
   breadcrumbs={crumbs}
+  schema={schema}
 >
   <section class="page-hero" aria-labelledby="page-heading">
     <div class="container">
