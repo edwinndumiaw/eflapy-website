@@ -1,3 +1,4 @@
+import { PROOF } from '../data/proof';
 import { SITE, BOOKING_URL } from '../config';
 import { SERVICES, INDUSTRIES } from '../data/services';
 import { CASES } from '../data/cases';
@@ -35,6 +36,11 @@ ${SERVICES.map((s) => `- [${s.name}](${u(s.href)}): ${s.short}`).join('\n')}
 
 - [All case studies](${u('/case-studies/')})
 ${CASES.map((c) => `- ${c.href ? `[${c.title}](${u(c.href)})` : c.client} (${c.location}${c.sector ? `, ${c.sector.toLowerCase()}` : ''}): ${c.summary}`).join('\n')}
+
+## Proof of work (marketing results)
+
+- [Proof of work](${u('/proof-of-work/')}): watermarked PDF case studies with dashboard screenshots
+${PROOF.map((p) => `- [${p.client}](${u(`/work/${p.slug}.pdf`)}) (${p.context}): ${p.headline.value} ${p.headline.label.toLowerCase()}. ${p.summary}`).join('\n')}
 
 ## Company
 

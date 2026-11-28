@@ -30,6 +30,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Services', href: '/services/' },
   { label: 'Case studies', href: '/case-studies/' },
+  { label: 'Proof of work', href: '/proof-of-work/' },
   { label: 'About', href: '/about/' },
   { label: 'Blog', href: '/blog/' },
 ];
