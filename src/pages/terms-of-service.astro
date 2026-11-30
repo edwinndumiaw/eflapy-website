@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Terms of service', href: '/terms-of-service/' },
+];
+const updated = '30 November 2026';
+const sections = [
+  ['about', 'About these terms'],
+  ['definitions', 'Definitions'],
+  ['services', 'Our services'],
+  ['proposals', 'Proposals and agreements'],
+  ['client', 'Your responsibilities'],
+  ['fees', 'Fees and payment'],
+  ['refunds', 'Refunds and cancellations'],
+  ['changes-scope', 'Changes to scope'],
+  ['third-party', 'Third party platforms and ad spend'],
+  ['results', 'Results'],
+  ['ai', 'AI systems'],
+  ['ip', 'Ownership of work'],
+  ['portfolio', 'Our portfolio'],
+  ['confidentiality', 'Confidentiality'],
+  ['data', 'Data protection'],
+  ['support', 'Support and maintenance'],
+  ['warranties', 'Warranties'],
+  ['liability', 'Limitation of liability'],
+  ['indemnity', 'Indemnity'],
+  ['termination', 'Termination'],
+  ['force-majeure', 'Events outside our control'],
+  ['website', 'Use of this website'],
+  ['law', 'Governing law and disputes'],
+  ['general', 'General'],
+  ['contact', 'Contact'],
+];
+---
+<Base
+  title="Terms of service"
+  description="The terms that apply when you use the Eflapy Digital website or hire Eflapy Digital, including payment, refunds, ownership of work and governing law."
+  breadcrumbs={crumbs}
+  schema={[{
+    '@type': 'WebPage',
+    name: 'Terms of service',
+    url: `${SITE.url}/terms-of-service/`,
+    dateModified: '2026-11-30',
+    about: { '@id': `${SITE.url}/#organization` },
+  }]}
+>
+  <header class="page-hero">
+    <div class="container narrow">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow">Legal</span>
+      <h1>Terms of service</h1>
+      <p class="lead">Last updated: {updated}</p>
+    </div>
+  </header>
+
+  <div class="section">
+    <div class="container narrow prose">
+      <p>Please read these terms before you use our website or hire us. They set out what we do, what we expect from you, how payment and refunds work, and what happens if something goes wrong.</p>
+
+      <nav aria-label="On this page" class="legal-toc">
+        <p><strong>On this page</strong></p>
+        <ol>
+          {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+        </ol>
+      </nav>
+
+      <h2 id="about">1. About these terms</h2>
+      <p>These terms are between Eflapy Digital (“Eflapy Digital”, “we”, “us” or “our”), based in {SITE.city}, {SITE.country}, and you, the person or business using our website or our services (“you” or “the client”). By using our website, booking a call, accepting a proposal or paying an invoice, you agree to these terms. If you are agreeing on behalf of a business, you confirm you have authority to bind that business.</p>
+      <p>If a signed proposal, statement of work or contract with you says something different from these terms, the signed document applies for that point.</p>
+
+      <h2 id="definitions">2. Definitions</h2>
+      <ul>
+        <li><strong>Services:</strong> the work we agree to do for you, such as CRM setup, automation, AI agents, software development, digital marketing, training and support.</li>
+        <li><strong>Proposal:</strong> the written proposal, quote or statement of work that describes the services, price and timeline for your project.</li>
+        <li><strong>Deliverables:</strong> the systems, configurations, documents, content and other materials we produce for you under a proposal.</li>
+        <li><strong>Setup fee:</strong> a one time fee for building or setting up a system.</li>
+        <li><strong>Recurring fee:</strong> a monthly or other periodic fee for ongoing services, support, hosting, licences or management.</li>
+        <li><strong>Third party platforms:</strong> software, tools and services provided by other companies that we use or connect in your project, such as advertising platforms, messaging services, telephony providers, payment gateways, hosting and AI model providers.</li>
+      </ul>
+
+      <h2 id="services">3. Our services</h2>
+      <p>We provide the services described in your proposal, with reasonable skill and care and in line with good industry practice. We decide how to carry out the work, which tools to use and which team members to involve, unless the proposal says otherwise. We may use trusted subcontractors, and we stay responsible for their work.</p>
+      <p>Timelines in a proposal are our honest estimate. They depend on you giving us access, information and feedback on time. We will tell you early if a timeline is at risk.</p>
+
+      <h2 id="proposals">4. Proposals and agreements</h2>
+      <p>A proposal is valid for 14 days from the date on it unless it states another period. A project starts when you accept the proposal in writing (email or signature is enough) and we receive any payment due before work starts.</p>
+
+      <h2 id="client">5. Your responsibilities</h2>
+      <p>To let us do the work well, you agree to:</p>
+      <ul>
+        <li>give us accurate information, and the access, logins and approvals we need, on time;</li>
+        <li>name one person who can make decisions and give feedback for your side;</li>
+        <li>review deliverables and give feedback within 5 working days, or the time stated in the proposal;</li>
+        <li>make sure you have the rights to any content, data, brand assets and materials you give us;</li>
+        <li>have a lawful basis, including any consent needed, for the personal data of your customers, leads and staff that you ask us to put into or process with any system, and follow the Data Protection Act, 2019 and any other law that applies to your business;</li>
+        <li>use the systems we build lawfully, and not use them to send spam, mislead people or harass anyone;</li>
+        <li>keep the passwords to your accounts safe and tell us if you think access has been misused.</li>
+      </ul>
+      <p>If a delay on your side holds up the project, we may adjust the timeline and, where it causes extra work, charge for that work at the rate in your proposal.</p>
+
+      <h2 id="fees">6. Fees and payment</h2>
+      <ul>
+        <li>Fees are set out in your proposal, in Kenya shillings (KES) or United States dollars (USD).</li>
+        <li>Unless the proposal says otherwise, setup fees are paid in full before work starts, and recurring fees are paid in advance at the start of each billing period.</li>
+        <li>Where a proposal splits a setup fee into a deposit and later payments, each payment is due on the date or milestone stated.</li>
+        <li>Invoices are due within 7 days of the invoice date unless they state another period.</li>
+        <li>Fees do not include taxes, which are added where the law requires them, or bank and transfer charges, which are paid by the sender.</li>
+        <li>Fees do not include the cost of third party platforms or ad spend unless the proposal says so (see section 9).</li>
+        <li>If a payment is more than 7 days late, we may pause the services, including recurring automations and agents, until it is paid. We will tell you before we do this.</li>
+        <li>We may review recurring fees once a year, or when a third party platform changes its prices. We will give you at least 30 days’ written notice of any increase.</li>
+      </ul>
+
+      <h2 id="refunds">7. Refunds and cancellations</h2>
+      <p>Our work is custom and much of the effort happens at the start of a project, so our refund rules are as follows.</p>
+      <ul>
+        <li><strong>Before work starts:</strong> if you cancel after paying but before we have begun any work, we refund the setup fee in full, less any transfer charges.</li>
+        <li><strong>After work starts:</strong> once work has begun, which includes the kickoff session, discovery or any build work, setup fees and deposits are non refundable.</li>
+        <li><strong>Recurring fees:</strong> you can cancel recurring services at any time by giving us 30 days’ written notice. Fees already paid for the current billing period are non refundable, and services continue until the end of that period.</li>
+        <li><strong>Third party costs and ad spend:</strong> money paid to or through third party platforms, including ad spend, licences and usage charges, is not refundable by us. Any refund of those amounts depends on that platform’s own policy.</li>
+        <li><strong>If we cancel:</strong> if we end a project for reasons that are not your fault, we refund the part of any fees you have paid for work we have not done.</li>
+        <li><strong>If something is not right:</strong> if a deliverable does not match what the proposal describes, tell us in writing within 14 days of delivery. We will fix it at no extra cost. Fixing the work is our first remedy, rather than a refund.</li>
+      </ul>
+      <p>Nothing in this section takes away any right you have under the Consumer Protection Act, 2012 or any other law that cannot be excluded by contract.</p>
+
+      <h2 id="changes-scope">8. Changes to scope</h2>
+      <p>If you want something that is not in the proposal, we will tell you the effect on price and timeline and only do the extra work once you agree in writing. Small changes may be handled within the existing fee at our discretion. Each proposal includes the number of revision rounds stated in it; further rounds are charged as extra work.</p>
+
+      <h2 id="third-party">9. Third party platforms and ad spend</h2>
+      <p>Most of our work uses third party platforms. Your use of them is subject to their own terms, policies and prices, and they can change features, prices, approval rules or availability without our control. We are not responsible for outages, account restrictions, policy decisions, rejected ads or message templates, or price changes by these platforms, though we will help you deal with them.</p>
+      <p>Ad spend is paid to the advertising platform, either directly by you or through us as stated in the proposal. Ad spend is separate from our management fee. Where we hold ad spend on your behalf, we use it only for your campaigns and account for it on request.</p>
+      <p>Some systems we provide run on software we license and manage on your behalf. Your access to that software depends on your recurring fees being paid. Where software is licensed to you directly, it is yours to keep under that provider’s terms.</p>
+
+      <h2 id="results">10. Results</h2>
+      <p>We commit to doing the work in the proposal well. We do not guarantee specific business results, such as a number of leads, sales, rankings, return on ad spend or cost savings, because those depend on things outside our control, including your market, your offer, your team’s follow up and platform decisions. Figures in our case studies and proof of work describe past results for other clients and are not a promise of the same results for you.</p>
+
+      <h2 id="ai">11. AI systems</h2>
+      <p>AI agents and tools can produce answers that are wrong, incomplete or out of date. We design and test the AI systems we build to reduce this, and we set them up with clear limits on what they do. You agree to review important outputs before relying on them, to keep a person responsible for decisions that significantly affect your customers or staff, and to tell us promptly if a system behaves in a way you did not expect so we can correct it. You are responsible for how you use AI outputs in your business.</p>
+
+      <h2 id="ip">12. Ownership of work</h2>
+      <ul>
+        <li>Once you have paid all fees for a project in full, you own the deliverables made specifically for you, such as your content, your data, your branded materials and your custom configurations.</li>
+        <li>We keep ownership of our own tools, templates, code libraries, prompts, methods and know how that existed before the project or that we develop for general use (“our materials”). Where our materials are part of your deliverables, we give you a non exclusive, non transferable licence to use them for your business for as long as you use the deliverables.</li>
+        <li>You keep ownership of everything you give us, including your data, brand and content. You give us permission to use it only to provide the services.</li>
+        <li>Until fees are paid in full, ownership of the deliverables stays with us and you may use them only under the proposal.</li>
+      </ul>
+
+      <h2 id="portfolio">13. Our portfolio</h2>
+      <p>Unless you ask us not to in writing, we may name your business as a client and describe the work we did and its results in our portfolio, case studies, proof of work and marketing, without sharing your confidential information. If you ask us to stop, we will remove it from our website within a reasonable time.</p>
+
+      <h2 id="confidentiality">14. Confidentiality</h2>
+      <p>Each of us will keep the other’s confidential information private and use it only for the work. Confidential information includes business plans, pricing, customer lists, data, system access and anything marked or reasonably understood as confidential. This does not apply to information that is already public, that the receiving party already had lawfully, or that the law requires to be disclosed. This duty continues for 3 years after our work together ends, and for as long as the information stays confidential in the case of personal data and access credentials.</p>
+
+      <h2 id="data">15. Data protection</h2>
+      <p>When we process personal data on your behalf, you are the data controller and we are your data processor under the Data Protection Act, 2019. We will process that data only on your documented instructions, keep it secure and confidential, help you respond to requests from data subjects, tell you without delay if we become aware of a breach affecting it, and return or delete it at the end of the engagement as you instruct. Our <a href="/privacy-policy/">Privacy policy</a> explains how we handle personal data for which we are the controller. Where a project needs it, we will sign a separate data processing agreement with you.</p>
+
+      <h2 id="support">16. Support and maintenance</h2>
+      <p>After a system goes live, we fix defects in our work reported to us within 30 days at no extra cost. After that, support, changes and maintenance are covered only if you have a recurring support plan, or are charged as extra work. Support does not cover problems caused by changes made by you or other people, or by third party platforms.</p>
+
+      <h2 id="warranties">17. Warranties</h2>
+      <p>We confirm that we will provide the services with reasonable skill and care, and that, to our knowledge, our deliverables will not infringe anyone else’s intellectual property. Apart from what these terms or your proposal say, and to the extent the law allows, we give no other warranties, including that a system will be free of every error or available without interruption.</p>
+
+      <h2 id="liability">18. Limitation of liability</h2>
+      <ul>
+        <li>Our total liability to you for all claims connected with a project is limited to the fees you paid us for that project in the 3 months before the event that caused the claim.</li>
+        <li>We are not liable for loss of profit, revenue, business, goodwill or data, or for any indirect or consequential loss, even if we were told it might happen.</li>
+        <li>We are not liable for losses caused by third party platforms, by your instructions, by information you gave us being wrong, or by your delay.</li>
+        <li>Nothing in these terms limits liability for fraud, for death or personal injury caused by negligence, or for anything else that cannot be limited by law.</li>
+      </ul>
+
+      <h2 id="indemnity">19. Indemnity</h2>
+      <p>You agree to cover our reasonable losses and costs if someone makes a claim against us because of content or data you gave us, because you did not have a lawful basis or consent for personal data you asked us to process, or because of how you used the systems we built, other than as we designed them.</p>
+
+      <h2 id="termination">20. Termination</h2>
+      <ul>
+        <li>Either of us may end a project by written notice if the other seriously breaks these terms and does not fix the problem within 14 days of being asked to.</li>
+        <li>Either of us may end recurring services with 30 days’ written notice.</li>
+        <li>We may end or pause services immediately if you use our systems for anything unlawful or harmful, or if fees remain unpaid 14 days after we tell you they are late.</li>
+        <li>When work ends, you pay for work done up to that date. Once all fees are paid, we hand over the deliverables you own and your data, and we remove our access to your systems. Systems that run on software we license will stop when the recurring fees stop, and we will help you move your data out before that.</li>
+        <li>Sections on fees, refunds, ownership, confidentiality, data protection, liability, indemnity and governing law continue after the work ends.</li>
+      </ul>
+
+      <h2 id="force-majeure">21. Events outside our control</h2>
+      <p>Neither of us is responsible for delay or failure caused by events outside reasonable control, such as power or internet outages, platform outages, natural disasters, civil unrest, government action or epidemics. The affected party will tell the other promptly and resume as soon as possible. If the event lasts more than 30 days, either of us may end the affected services by written notice.</p>
+
+      <h2 id="website">22. Use of this website</h2>
+      <p>You may use our website to learn about us and contact us. You must not copy or republish its content for commercial use without our permission, try to break into or disrupt it, or use it for anything unlawful. The content on the website, including the downloadable proof of work documents, is for general information. It is not legal, financial or professional advice for your situation. We try to keep it accurate but do not guarantee it is complete or current.</p>
+      <p>The Eflapy Digital name, wordmark and content on this site belong to us. Names and marks of other companies mentioned on the site belong to their owners.</p>
+
+      <h2 id="law">23. Governing law and disputes</h2>
+      <p>These terms are governed by the laws of the Republic of Kenya. If a dispute comes up, we will first try to settle it by talking in good faith for 30 days. If that does not work, either of us may refer it to mediation in Nairobi. If mediation does not resolve it, the courts of Kenya have jurisdiction. This does not stop either of us from going to court for urgent relief.</p>
+
+      <h2 id="general">24. General</h2>
+      <ul>
+        <li><strong>Changes to these terms:</strong> we may update these terms. The version on this page with the latest date applies to new proposals. For ongoing work, we will give you 30 days’ notice of changes that affect you, and you may end recurring services if you do not accept them.</li>
+        <li><strong>Notices:</strong> notices under these terms can be sent by email to the address each of us uses for the project, and to us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
+        <li><strong>Transfer:</strong> you may not transfer your rights under these terms without our written agreement. We may transfer ours to a successor business, and will tell you if we do.</li>
+        <li><strong>Independent parties:</strong> we work as an independent business. Nothing in these terms creates a partnership, joint venture or employment relationship.</li>
+        <li><strong>Severability:</strong> if a court finds any part of these terms invalid, the rest stays in force.</li>
+        <li><strong>No waiver:</strong> if either of us does not enforce a right straight away, we can still enforce it later.</li>
+        <li><strong>Entire agreement:</strong> these terms and your proposal are the whole agreement between us about the project and replace earlier discussions.</li>
+      </ul>
+
+      <h2 id="contact">25. Contact</h2>
+      <p>Eflapy Digital<br />{SITE.city}, {SITE.country}<br />Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br />Phone: <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a></p>
+      <p>See also our <a href="/privacy-policy/">Privacy policy</a>.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .legal-toc { border: 1px solid var(--color-rule, #e5e5e5); padding: 20px 24px; margin: 2em 0; font-size: 1rem; }
+  .legal-toc p { margin: 0 0 8px; }
+  .legal-toc ol { margin: 0; padding-left: 1.2em; columns: 2; column-gap: 32px; }
+  .legal-toc li { margin-bottom: 4px; }
+  .prose h2 { scroll-margin-top: 96px; }
+  @media (max-width: 720px) { .legal-toc ol { columns: 1; } }
+</style>
