@@ -18,16 +18,22 @@ const spends = [
 const proof = [
   {
     src: '/proof/Eflapy_Result_1_UK_Car_Accessories.png',
+    w: 1600,
+    h: 900,
     caption: 'UK car accessories brand. £75,700 spent, £328,000 in sales, 1 January to 10 April 2026.',
     alt: 'Ad account results for a UK car accessories brand showing £75,700 spent and £328,000 in sales from 1 January to 10 April 2026.',
   },
   {
     src: '/proof/Eflapy_Result_2_USA_Mens_Apparel.png',
+    w: 1600,
+    h: 900,
     caption: "USA men's apparel brand. $3,190 spent, $11,000 in sales, 1 February to 31 March 2026.",
     alt: "Ad account results for a USA men's apparel brand showing $3,190 spent and $11,000 in sales from 1 February to 31 March 2026.",
   },
   {
     src: '/proof/Eflapy_Result_4_February_2026.png',
+    w: 1411,
+    h: 742,
     caption: 'Google Ads account, February 2026. $2.96K spent, $14.8K conversion value.',
     alt: 'Google Ads account summary for February 2026 showing $2.96K spent and $14.8K in conversion value.',
   },
@@ -132,7 +138,7 @@ const proof = [
           {proof.map((p) => (
             <li>
               <figure>
-                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+                <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
                 <figcaption>{p.caption}</figcaption>
               </figure>
             </li>
