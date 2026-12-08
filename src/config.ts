@@ -40,3 +40,10 @@ export const CTA = {
   body: 'Book a free 30 minute Operations Review. You leave with a written summary whether you hire us or not.',
   button: 'Book an operations review',
 };
+
+/**
+ * Meta Pixel ID for the /review ad landing pages only.
+ * Replace the placeholder with the number from Meta Events Manager (Data sources, then your Pixel).
+ * While it is the placeholder, no Pixel code loads at all.
+ */
+export const PIXEL_ID = '2208432093444359';
