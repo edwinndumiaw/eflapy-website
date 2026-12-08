@@ -1,0 +1,21 @@
+---
+import Landing from '../../layouts/Landing.astro';
+import { BOOKING_URL } from '../../config';
+---
+<Landing
+  title="Your request is in | Eflapy Digital"
+  description="Pick a time for your account review."
+  pixelPage="thanks"
+>
+  <section class="lp-thanks" aria-labelledby="thanks-heading">
+    <div class="container narrow">
+      <h1 id="thanks-heading" data-greeting="Thanks">Thanks. Your request is in.</h1>
+      <p class="lead">Pick a time for your 20 minute account review below.</p>
+      <div class="lp-booking">
+        <iframe src={BOOKING_URL} title="Book your account review with Eflapy Digital" loading="lazy"></iframe>
+      </div>
+      <p class="lp-booking-alt">If the calendar does not load, <a class="text-link" href={BOOKING_URL} target="_blank" rel="noopener">open the booking page</a>.</p>
+    </div>
+  </section>
+  <script is:inline src="/js/review-thanks.js" defer></script>
+</Landing>

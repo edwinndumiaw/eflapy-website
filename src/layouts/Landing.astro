@@ -1,0 +1,57 @@
+---
+/**
+ * Minimal layout for paid ad landing pages (/review and its thank you pages).
+ * No navigation menu, noindex and nofollow, Meta Pixel only here.
+ * Kept separate from Base.astro so no existing page changes.
+ */
+import '@fontsource/comfortaa/latin-300.css';
+import '@fontsource/comfortaa/latin-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/global.css';
+import '../styles/landing.css';
+import Wordmark from '../components/Wordmark.astro';
+import { PIXEL_ID } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which Pixel behaviour this page needs: landing (PageView), thanks (PageView and Lead), received (PageView). */
+  pixelPage: 'landing' | 'thanks' | 'received';
+}
+const { title, description, pixelPage } = Astro.props;
+const pixelOn = /^\d{6,20}$/.test(PIXEL_ID);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    {pixelOn && <script is:inline src="/js/meta-pixel.js" data-pixel-id={PIXEL_ID} data-page={pixelPage} defer></script>}
+  </head>
+  <body class="landing">
+    <header class="lp-header">
+      <div class="container lp-header-inner">
+        <a href="/" class="lp-brand" aria-label="Eflapy Digital home"><Wordmark size="1.35rem" /></a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="lp-footer">
+      <div class="container">
+        <p class="lp-cookie">This page uses cookies and the Meta Pixel to measure our ads. <a href="/privacy-policy/#cookies">Privacy policy</a></p>
+        <p class="lp-legal">© 2026 Eflapy Digital, Nairobi, Kenya. <a href="/privacy-policy/">Privacy policy</a> <a href="/terms-of-service/">Terms of service</a></p>
+      </div>
+    </footer>
+    {pixelOn && pixelPage === 'landing' && <noscript><img height="1" width="1" style="display:none" alt="" src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`} /></noscript>}
+  </body>
+</html>

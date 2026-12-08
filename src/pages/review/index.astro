@@ -1,0 +1,147 @@
+---
+import Landing from '../../layouts/Landing.astro';
+
+const services = [
+  'Google Ads',
+  'Meta Ads',
+  'CRM system for your business',
+  'AI employees for your business',
+  'Help me with AI adoption in my business',
+];
+const spends = [
+  'Under KES 50,000',
+  'KES 50,000 to 150,000',
+  'KES 150,000 to 500,000',
+  'Above KES 500,000',
+  'Not running ads yet',
+];
+const proof = [
+  {
+    src: '/proof/Eflapy_Result_1_UK_Car_Accessories.png',
+    caption: 'UK car accessories brand. £75,700 spent, £328,000 in sales, 1 January to 10 April 2026.',
+    alt: 'Ad account results for a UK car accessories brand showing £75,700 spent and £328,000 in sales from 1 January to 10 April 2026.',
+  },
+  {
+    src: '/proof/Eflapy_Result_2_USA_Mens_Apparel.png',
+    caption: "USA men's apparel brand. $3,190 spent, $11,000 in sales, 1 February to 31 March 2026.",
+    alt: "Ad account results for a USA men's apparel brand showing $3,190 spent and $11,000 in sales from 1 February to 31 March 2026.",
+  },
+  {
+    src: '/proof/Eflapy_Result_4_February_2026.png',
+    caption: 'Google Ads account, February 2026. $2.96K spent, $14.8K conversion value.',
+    alt: 'Google Ads account summary for February 2026 showing $2.96K spent and $14.8K in conversion value.',
+  },
+];
+---
+<Landing
+  title="What did your ad spend sell? | Eflapy Digital"
+  description="We report sales against ad spend. Request a review of your Google Ads or Meta Ads account."
+  pixelPage="landing"
+>
+  <section class="lp-hero" aria-labelledby="lp-heading">
+    <div class="container">
+      <h1 id="lp-heading">What did your ad spend sell?</h1>
+      <p class="lead">Most ad reports lead with clicks and impressions. We report sales against spend. Here are three accounts we run.</p>
+    </div>
+  </section>
+
+  <section class="lp-body">
+    <div class="container lp-grid">
+      <div class="lp-form-col">
+        <form class="lp-form" id="review-form" method="post" action="/api/lead" novalidate>
+          <p class="lp-form-intro">Tell us where you are and we will look at your account before the call. If Google Ads does not make sense for you, we will say so.</p>
+
+          <div class="lp-row">
+            <div class="lp-field">
+              <label for="first_name">First name</label>
+              <input id="first_name" name="first_name" type="text" autocomplete="given-name" maxlength="60" required aria-describedby="first_name_error" />
+              <span class="lp-error" id="first_name_error" aria-live="polite"></span>
+            </div>
+            <div class="lp-field">
+              <label for="last_name">Last name</label>
+              <input id="last_name" name="last_name" type="text" autocomplete="family-name" maxlength="60" required aria-describedby="last_name_error" />
+              <span class="lp-error" id="last_name_error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="lp-row">
+            <div class="lp-field">
+              <label for="phone">Phone number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="24" value="+254 " required aria-describedby="phone_hint phone_error" />
+              <span class="lp-hint" id="phone_hint">Include your country code if you are outside Kenya.</span>
+              <span class="lp-error" id="phone_error" aria-live="polite"></span>
+            </div>
+            <div class="lp-field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="email_error" />
+              <span class="lp-error" id="email_error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="lp-field">
+            <label for="company">Company name</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="company_error" />
+            <span class="lp-error" id="company_error" aria-live="polite"></span>
+          </div>
+
+          <div class="lp-field">
+            <label for="service">Service you need</label>
+            <select id="service" name="service" required aria-describedby="service_error">
+              <option value="">Choose one</option>
+              {services.map((s) => <option value={s}>{s}</option>)}
+            </select>
+            <span class="lp-error" id="service_error" aria-live="polite"></span>
+          </div>
+
+          <div class="lp-field" id="spend_field" hidden>
+            <label for="spend">Monthly ad spend</label>
+            <select id="spend" name="spend" aria-describedby="spend_hint spend_error">
+              <option value="">Choose one</option>
+              {spends.map((s) => <option value={s}>{s}</option>)}
+            </select>
+            <span class="lp-hint" id="spend_hint">Not for businesses spending under KES 50,000 a month on ads.</span>
+            <span class="lp-error" id="spend_error" aria-live="polite"></span>
+          </div>
+
+          <div class="lp-hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <input type="hidden" name="utm_source" />
+          <input type="hidden" name="utm_medium" />
+          <input type="hidden" name="utm_campaign" />
+          <input type="hidden" name="utm_content" />
+          <input type="hidden" name="utm_term" />
+          <input type="hidden" name="fbclid" />
+          <input type="hidden" name="page_url" />
+
+          <div class="lp-consent">
+            <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent_error" />
+            <label for="consent">I agree to Eflapy Digital contacting me about my enquiry. <a href="/privacy-policy/">Privacy policy</a></label>
+          </div>
+          <span class="lp-error" id="consent_error" aria-live="polite"></span>
+
+          <button class="btn lp-submit" type="submit" id="review-submit">Request my account review</button>
+          <p class="lp-form-status" id="form_status" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="lp-proof-col">
+        <ul class="lp-proof" aria-label="Results from accounts we run">
+          {proof.map((p) => (
+            <li>
+              <figure>
+                <img src={p.src} alt={p.alt} loading="lazy" decoding="async" />
+                <figcaption>{p.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+        <p class="lp-small">Results belong to each account and are not a promise of what yours will do.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline src="/js/review-form.js" defer></script>
+</Landing>
