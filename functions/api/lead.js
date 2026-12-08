@@ -209,7 +209,16 @@ async function sendConversionsApi(env, lead, request) {
       client_ip_address: request.headers.get('cf-connecting-ip') || undefined,
       client_user_agent: request.headers.get('user-agent') || undefined,
     };
-    if (lead.fbclid) userData.fbc = `fb.1.${Date.now()}.${lead.fbclid}`;
+    const cookies = request.headers.get('cookie') || '';
+    const readCookie = (name) => {
+      const m = cookies.match(new RegExp('(?:^|;\\s*)' + name + '=([^;]+)'));
+      return m ? decodeURIComponent(m[1]) : '';
+    };
+    const fbp = readCookie('_fbp');
+    const fbc = readCookie('_fbc');
+    if (fbp) userData.fbp = fbp;
+    if (fbc) userData.fbc = fbc;
+    else if (lead.fbclid) userData.fbc = `fb.1.${Date.now()}.${lead.fbclid}`;
     const body = {
       data: [{
         event_name: 'Lead',
