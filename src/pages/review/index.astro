@@ -91,6 +91,22 @@ const proof = [
           </div>
 
           <div class="lp-field">
+            <label for="job_title">Job title</label>
+            <input id="job_title" name="job_title" type="text" autocomplete="organization-title" maxlength="80" required aria-describedby="job_title_error" />
+            <span class="lp-error" id="job_title_error" aria-live="polite"></span>
+          </div>
+
+          <div class="lp-field">
+            <label for="role">Your role in this decision</label>
+            <select id="role" name="role" required aria-describedby="role_error">
+              <option value="">Choose one</option>
+              <option>I make the decision</option>
+              <option>I lead marketing</option>
+            </select>
+            <span class="lp-error" id="role_error" aria-live="polite"></span>
+          </div>
+
+          <div class="lp-field">
             <label for="service">Service you need</label>
             <select id="service" name="service" required aria-describedby="service_error">
               <option value="">Choose one</option>

@@ -32,6 +32,7 @@ const SPENDS = [
   'Above KES 500,000',
   'Not running ads yet',
 ];
+const ROLES = ['I make the decision', 'I lead marketing'];
 const TRACKING = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'page_url'];
 
 const RATE_LIMIT = 5; // submissions
@@ -119,6 +120,8 @@ function validate(input) {
     phone: normalisePhone(input.phone),
     email: clean(input.email, 120).toLowerCase(),
     company: clean(input.company, 120),
+    jobTitle: clean(input.job_title, 80),
+    role: clean(input.role, 60),
     service: clean(input.service, 80),
     spend: clean(input.spend, 80),
   };
@@ -129,6 +132,8 @@ function validate(input) {
   if (!/^\+[1-9]\d{7,14}$/.test(lead.phone)) errors.phone = 'Enter a valid phone number with the country code.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(lead.email)) errors.email = 'Enter a valid email address.';
   if (!lead.company) errors.company = 'Enter your company name.';
+  if (!lead.jobTitle) errors.job_title = 'Enter your job title.';
+  if (!ROLES.includes(lead.role)) errors.role = 'Choose your role in this decision.';
   if (!SERVICES.includes(lead.service)) errors.service = 'Choose the service you need.';
   if (AD_SERVICES.includes(lead.service)) {
     if (!SPENDS.includes(lead.spend)) errors.spend = 'Choose your monthly ad spend.';
@@ -168,6 +173,8 @@ async function sendToWebhook(env, lead) {
           phone: lead.phone,
           email: lead.email,
           company: lead.company,
+          jobTitle: lead.jobTitle,
+          role: lead.role,
           service: lead.service,
           spend: lead.spend,
           qualified: lead.qualified ? 'Yes' : 'No',

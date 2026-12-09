@@ -57,6 +57,8 @@
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email address, for example name@company.com.';
     },
     company: function (v) { return v.trim() ? '' : 'Enter your company name.'; },
+    job_title: function (v) { return v.trim() ? '' : 'Enter your job title.'; },
+    role: function (v) { return v ? '' : 'Choose your role in this decision.'; },
     service: function (v) { return v ? '' : 'Choose the service you need.'; },
     spend: function (v) {
       if (AD_SERVICES.indexOf(serviceEl.value) === -1) return '';

@@ -56,7 +56,7 @@ var TIMEZONE = 'Africa/Nairobi';
 var HEADERS = [
   'Timestamp (Nairobi time)', 'Lead ID', 'First name', 'Last name', 'Phone', 'Email', 'Company',
   'Service', 'Monthly ad spend', 'Qualified', 'UTM source', 'UTM medium', 'UTM campaign',
-  'UTM content', 'UTM term', 'fbclid', 'Page URL'
+  'UTM content', 'UTM term', 'fbclid', 'Page URL', 'Job title', 'Role'
 ];
 
 function doPost(e) {
@@ -98,7 +98,9 @@ function saveAndNotify_(lead) {
       text_(lead.utmContent),
       text_(lead.utmTerm),
       text_(lead.fbclid),
-      text_(lead.pageUrl)
+      text_(lead.pageUrl),
+      text_(lead.jobTitle),
+      text_(lead.role)
     ]);
   } finally {
     lock.releaseLock();
@@ -114,6 +116,8 @@ function saveAndNotify_(lead) {
     'Phone: ' + plain_(lead.phone),
     'Email: ' + plain_(lead.email),
     'Company: ' + plain_(lead.company),
+    'Job title: ' + plain_(lead.jobTitle),
+    'Role: ' + plain_(lead.role),
     'Service: ' + plain_(lead.service),
     'Monthly ad spend: ' + (plain_(lead.spend) || 'Not asked'),
     'Qualified: ' + (lead.qualified === 'Yes' ? 'Yes' : 'No'),
@@ -137,11 +141,12 @@ function saveAndNotify_(lead) {
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  if (sheet.getRange(1, HEADERS.length).getValue() !== HEADERS[HEADERS.length - 1]) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   return sheet;
 }
 
@@ -168,7 +173,7 @@ function testSetup() {
   saveAndNotify_({
     leadId: 'TEST' + new Date().getTime(),
     firstName: 'Test', lastName: 'Lead', phone: '+254700000000', email: NOTIFY_EMAIL,
-    company: 'Test Company', service: 'Google Ads', spend: 'KES 50,000 to 150,000', qualified: 'Yes',
+    company: 'Test Company', jobTitle: 'Director', role: 'I make the decision', service: 'Google Ads', spend: 'KES 50,000 to 150,000', qualified: 'Yes',
     utmSource: 'test', utmMedium: '', utmCampaign: '', utmContent: '', utmTerm: '', fbclid: '',
     pageUrl: 'https://www.eflapydigital.com/review/'
   });
